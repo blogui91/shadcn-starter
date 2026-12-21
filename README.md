@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# app-web
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) + Tailwind CSS v4 + shadcn/ui (preset `radix-nova`, sobre Radix UI),
+con el tema propio aplicado vía tokens CSS — light/dark sin clases `dark:` en los componentes.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev    # desarrollo
+npm run build  # producción
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rutas demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Ruta | Qué muestra |
+|---|---|
+| `/` | Índice + vista previa de los paneles de sección |
+| `/login` | Iniciar sesión (tipo de cuenta Organización/Persona) |
+| `/actualizar-password` | Actualice su contraseña (primer inicio de sesión) |
+| `/recuperar` → `/recuperar/verificar` → `/recuperar/nueva` | Flujo de recuperación en 3 pasos |
+| `/recuperada` | Confirmación "Contraseña actualizada" |
+| `/empleados` | Paso 5: paneles de alta de empleados (tablas con selección) |
+| `/validacion` | Estado de validación: anillo, barras y checklist de requisitos |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+El toggle de tema (arriba a la derecha) alterna light/dark vía `next-themes` (`.dark` en `<html>`).
 
-## Learn More
+## Tema y componentes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/globals.css` — tokens del tema (`background`, `card`, `primary`, `brand`,
+  `muted`, `border`, `ring`, `field`, `success`, `warning`, …) en `:root` y `.dark`,
+  mapeados a utilidades con `@theme inline`. Los webcomponents de shadcn heredan
+  el estilo automáticamente; `components/ui/input.tsx` y el variant `outline` de
+  `button.tsx` fueron ajustados para usar `bg-field`/borde del tema.
+- `components/panel.tsx` — `Panel` (secciones anchas: `title`, `description`,
+  `meta`, `actions`, `children`, `footer`), `StepHeader`, `EmptyState`.
+- `components/data-table.tsx` — `DataTable<T>` genérica por columnas, con
+  selección por checkbox (controlada o interna) y columna de acciones.
+  `components/employees/employee-table-panel.tsx` la usa tal cual (con datos
+  o en estado vacío) y `components/status-pill.tsx` pinta los estatus.
+  El `...` de cada fila y el `Abrir` de la sección de altas son
+  `DropdownMenu` de shadcn con opciones genéricas (ver detalle/editar/
+  copiar número/eliminar y las vías de alta), ajustables por callbacks
+  (`onView`, `onEdit`, `onDelete`, `onPrimaryAction`).
+- `components/validation-status-panel.tsx` + `components/progress-ring.tsx` —
+  resumen de avance (anillo n/total, barras segmentadas) y checklist de
+  requisitos con check/círculo, todo derivado de la prop `items`.
+- `components/auth/` — `AuthPanel`/`BackLink` y las pantallas de acceso listas para
+  conectar (`onSubmit`, `onVerify`, `onResend`…).
+- Agregar más componentes de shadcn: `npx shadcn@latest add <nombre>` — ya toman el tema.
