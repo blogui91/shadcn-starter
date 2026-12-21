@@ -194,16 +194,18 @@ export function EmployeesPanels() {
         description="Para altas sueltas, cuando no convenga usar el layout."
         actions={
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                size="xs"
-                className="data-[state=open]:bg-muted"
-              >
-                Abrir
-                <ChevronDown className="size-4" aria-hidden="true" />
-              </Button>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  className="data-popup-open:bg-muted"
+                />
+              }
+            >
+              Abrir
+              <ChevronDown className="size-4" aria-hidden="true" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-56">
               <DropdownMenuGroup>

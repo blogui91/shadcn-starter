@@ -1,6 +1,6 @@
 # app-web
 
-Next.js 16 (App Router) + Tailwind CSS v4 + shadcn/ui (preset `radix-nova`, sobre Radix UI),
+Next.js 16 (App Router) + Tailwind CSS v4 + shadcn/ui (sobre Base UI, `@base-ui/react`),
 con el tema propio aplicado vía tokens CSS — light/dark sin clases `dark:` en los componentes.
 
 ```bash

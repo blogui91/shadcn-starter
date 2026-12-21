@@ -26,11 +26,12 @@ export function PasswordChanged({ loginHref = "/login" }: { loginHref?: string }
     >
       <div>
         <Button
-          asChild
+          render={<Link href={loginHref} />}
+          nativeButton={false}
           variant="outline"
           className="w-fit px-5"
         >
-          <Link href={loginHref}>Volver al inicio de sesión</Link>
+          Volver al inicio de sesión
         </Button>
       </div>
     </AuthPanel>

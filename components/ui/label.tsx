@@ -2,14 +2,12 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { Label as LabelPrimitive } from "radix-ui"
 
-function Label({
-  className,
-  ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+// Base UI no trae primitive de Label: se usa el <label> nativo, que ya
+// asocia el texto al control con htmlFor.
+function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (
-    <LabelPrimitive.Root
+    <label
       data-slot="label"
       className={cn(
         // Nuestro label de formulario: 12.5px semibold (configurado aquí,

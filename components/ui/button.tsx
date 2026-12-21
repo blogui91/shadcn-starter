@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { Slot } from "radix-ui"
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
 
 // Escala de tamaños proporcional sobre el base (default = 47px, el de los
 // formularios de acceso): xs 35px · sm 41px · lg 53px. Fuente, padding,
@@ -44,20 +44,16 @@ const buttonVariants = cva(
   }
 )
 
+// Base UI no usa `asChild`: para renderizar otro elemento (p. ej. un Link)
+// se pasa `render={<Link href="..." />}`.
 function Button({
   className,
   variant = "default",
   size = "default",
-  asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
-  const Comp = asChild ? Slot.Root : "button"
-
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
-    <Comp
+    <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
       data-size={size}

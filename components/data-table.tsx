@@ -110,14 +110,9 @@ export function DataTable<T>({
             {selectable ? (
               <th scope="col" className="w-10 pb-3 pr-0">
                 <Checkbox
-                  checked={
-                    allSelected
-                      ? true
-                      : someSelected
-                        ? "indeterminate"
-                        : false
-                  }
-                  onCheckedChange={(checked) => toggleAll(checked === true)}
+                  checked={allSelected}
+                  indeterminate={!allSelected && someSelected}
+                  onCheckedChange={(checked) => toggleAll(checked)}
                   aria-label="Seleccionar todos los registros"
                 />
               </th>

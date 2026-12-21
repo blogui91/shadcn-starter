@@ -219,16 +219,18 @@ export function EmployeeTablePanel({
               {primaryAction === "invite" ? "Invitar" : "Mostrar QR"}
             </Button>
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-xs"
-                  className="data-[state=open]:bg-accent"
-                  aria-label={`Más acciones para ${employee.name}`}
-                >
-                  <MoreHorizontal aria-hidden="true" />
-                </Button>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    className="data-popup-open:bg-accent"
+                    aria-label={`Más acciones para ${employee.name}`}
+                  />
+                }
+              >
+                <MoreHorizontal aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-48">
                 <DropdownMenuItem onClick={() => onView?.(employee)}>
